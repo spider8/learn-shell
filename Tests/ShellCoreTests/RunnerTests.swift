@@ -77,6 +77,16 @@ import Testing
         let stages = await runner.stages(trace)
         #expect(stages.map { $0.process?.stdout ?? "" } == ["b\na\nb\n", "a\nb\nb\n", "   1 a\n   2 b\n", "   1 a\n   2 b\n"])
     }
+
+    /// Uma etapa de várias linhas (o texto do `a\` do sed na linha de baixo, um awk em blocos)
+    /// roda como foi escrita; só o que aparece fica numa linha. E o `\` que leva ao `|` some.
+    @Test func multilineStagesRunAsWritten() async throws {
+        let code = "printf 'a\\nb\\n' \\\n  | sed '/a/a\\\nx\n' | awk '\n{ n++ }\nEND { print n }'\n"
+        let trace = try #require(PipelineTrace.find(in: code))
+        #expect(trace.stages.count == 3)
+        let stages = await runner.stages(trace)
+        #expect(stages.map { $0.process?.stdout ?? "" } == ["a\nb\n", "a\nx\nb\n", "3\n"])
+    }
 }
 
 @Suite struct Pipelines {

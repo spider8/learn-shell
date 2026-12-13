@@ -6,12 +6,15 @@ import Foundation
 public struct PipelineTrace: Sendable, Hashable {
     /// O código que roda antes do pipeline em toda rodada (variáveis, arquivos criados).
     public let preamble: String
-    /// O texto de cada etapa, como aparece no código, sem o `|`.
+    /// O texto de cada etapa numa linha só, sem o `|`, para mostrar.
     public let stages: [String]
+    /// O texto de cada etapa como está no código, com as quebras de linha: um `sed 'a\` ou um
+    /// programa de `awk` de várias linhas só roda assim.
+    let sources: [String]
 
     /// O script que mostra a saída depois da etapa `index` (contando do zero).
     public func script(through index: Int) -> String {
-        let pipeline = stages[0...index].joined(separator: " | ")
+        let pipeline = sources[0...index].joined(separator: " | ")
         return preamble.isEmpty ? pipeline + "\n" : preamble + "\n" + pipeline + "\n"
     }
 
@@ -24,14 +27,27 @@ public struct PipelineTrace: Sendable, Hashable {
         let body = String(chars[last.range])
         guard !last.hasHeredoc, !last.background, last.pipes.count >= 1 else { return nil }
         var stages: [String] = []
+        var sources: [String] = []
         var from = last.range.lowerBound
         for pipe in last.pipes + [last.range.upperBound] {
-            stages.append(clean(String(chars[from..<pipe])))
+            let text = String(chars[from..<pipe])
+            stages.append(clean(text))
+            sources.append(source(text))
             from = pipe + 1
         }
         guard stages.allSatisfy({ !$0.isEmpty }), !body.isEmpty else { return nil }
         let preamble = String(chars[..<last.range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
-        return PipelineTrace(preamble: preamble, stages: stages)
+        return PipelineTrace(preamble: preamble, stages: stages, sources: sources)
+    }
+
+    /// A etapa como está, sem os espaços das pontas e sem o `\` de continuação que levava ao
+    /// `|`: a rodada junta as etapas com ` | ` na mesma linha.
+    static func source(_ stage: String) -> String {
+        var text = stage.trimmingCharacters(in: .whitespacesAndNewlines)
+        while text.hasSuffix("\\") {
+            text = String(text.dropLast()).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return text
     }
 
     /// Junta as linhas continuadas (`\` no fim, ou um `|` que ficou na linha de cima) numa só.
