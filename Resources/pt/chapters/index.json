@@ -178,5 +178,53 @@
       "linhas-do-meio",
       "minusculas-sem-cat"
     ]
+  },
+  {
+    "id": "sed",
+    "part": "guide",
+    "title": "sed: editar o fluxo",
+    "summary": "O modelo do sed, s com g, número e I, outro delimitador, & e grupos, endereços e faixas, -n e p, d, ! e vários comandos, inserir e anexar linhas no macOS, sed -i e receitas para arquivos de configuração.",
+    "exercises": [
+      "preveja-sed-p",
+      "muda-valor",
+      "inverte-datas",
+      "bloco-sem-laco"
+    ]
+  },
+  {
+    "id": "awk",
+    "part": "guide",
+    "title": "awk: colunas e contas",
+    "summary": "Padrão e ação, campos, NF e NR, -F e OFS, print e printf, filtros por regex e por condição, BEGIN e END, somas, médias e máximos, arrays para contar por grupo, -v e as funções de texto.",
+    "exercises": [
+      "preveja-campos-awk",
+      "acoes-por-usuario",
+      "regiao-por-argumento",
+      "total-sem-laco"
+    ]
+  },
+  {
+    "id": "find-xargs",
+    "part": "guide",
+    "title": "find e xargs: arquivos em lote",
+    "summary": "Procurar por nome, tipo, tamanho, data e profundidade, combinar testes, -path e -prune, -exec e -delete, xargs com -print0 e -0, -n, -I e -J, e laços seguros com read -d ''.",
+    "exercises": [
+      "preveja-xargs",
+      "apagar-temporarios",
+      "contar-por-extensao",
+      "renomear-recursivo"
+    ]
+  },
+  {
+    "id": "receitas",
+    "part": "guide",
+    "title": "Receitas",
+    "summary": "Doze tarefas reais com os arquivos do curso, cada uma num pipeline: os IPs que mais acessam, status por hora, páginas 404, totais por região, a maior venda, chaves repetidas, palavras frequentes, join, CSV a partir do log e um relatório em uma linha.",
+    "exercises": [
+      "relatorio-de-produtos",
+      "mais-lento-por-usuario",
+      "log-para-csv",
+      "logins-por-shell"
+    ]
   }
 ]

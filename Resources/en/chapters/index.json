@@ -178,5 +178,53 @@
       "linhas-do-meio",
       "minusculas-sem-cat"
     ]
+  },
+  {
+    "id": "sed",
+    "part": "guide",
+    "title": "sed: editing the stream",
+    "summary": "How sed works, s with g, a number and I, another delimiter, & and groups, addresses and ranges, -n and p, d, ! and several commands, inserting and appending lines on macOS, sed -i and recipes for config files.",
+    "exercises": [
+      "preveja-sed-p",
+      "muda-valor",
+      "inverte-datas",
+      "bloco-sem-laco"
+    ]
+  },
+  {
+    "id": "awk",
+    "part": "guide",
+    "title": "awk: columns and sums",
+    "summary": "Pattern and action, fields, NF and NR, -F and OFS, print and printf, filtering by regex and by condition, BEGIN and END, totals, averages and maximums, arrays to count by group, -v and the text functions.",
+    "exercises": [
+      "preveja-campos-awk",
+      "acoes-por-usuario",
+      "regiao-por-argumento",
+      "total-sem-laco"
+    ]
+  },
+  {
+    "id": "find-xargs",
+    "part": "guide",
+    "title": "find and xargs: files in bulk",
+    "summary": "Searching by name, type, size, date and depth, combining tests, -path and -prune, -exec and -delete, xargs with -print0 and -0, -n, -I and -J, and safe loops with read -d ''.",
+    "exercises": [
+      "preveja-xargs",
+      "apagar-temporarios",
+      "contar-por-extensao",
+      "renomear-recursivo"
+    ]
+  },
+  {
+    "id": "receitas",
+    "part": "guide",
+    "title": "Recipes",
+    "summary": "Twelve real tasks with the course files, each one a pipeline: the busiest IPs, status codes per hour, 404 pages, totals per region, the biggest sale, duplicate keys, frequent words, join, a CSV from the log and a one-line report.",
+    "exercises": [
+      "relatorio-de-produtos",
+      "mais-lento-por-usuario",
+      "log-para-csv",
+      "logins-por-shell"
+    ]
   }
 ]
