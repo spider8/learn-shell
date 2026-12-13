@@ -118,5 +118,65 @@
       "array-vazio",
       "soma-da-coluna"
     ]
+  },
+  {
+    "id": "grep",
+    "part": "guide",
+    "title": "grep: finding lines",
+    "summary": "Fixed text and patterns, -i, -v, -c, -n, -o, -w and -x, several patterns, -F, context, several files and folders, -q and the exit status.",
+    "exercises": [
+      "acessos-do-ip",
+      "ha-erro-no-log",
+      "sem-wc",
+      "preveja-grep-c"
+    ]
+  },
+  {
+    "id": "regex",
+    "part": "guide",
+    "title": "Regular expressions",
+    "summary": "Basic and extended, . * ^ $, classes and POSIX classes, + ? {n,m}, groups and alternatives, backreferences, word boundaries, greediness and escaping.",
+    "exercises": [
+      "datas-no-texto",
+      "emails-no-texto",
+      "ips-no-texto",
+      "preveja-gulosa"
+    ]
+  },
+  {
+    "id": "cut-paste",
+    "part": "guide",
+    "title": "cut, paste and columns",
+    "summary": "Fields and ranges with cut, -c by character, repeated separators, paste side by side and paste -s, column -t, join on a key and rev for the last field.",
+    "exercises": [
+      "preveja-espacos",
+      "logins-numa-linha",
+      "extensao-do-arquivo",
+      "notas-com-nome"
+    ]
+  },
+  {
+    "id": "sort-uniq",
+    "part": "guide",
+    "title": "sort and uniq: sorting and counting",
+    "summary": "Text order and the locale, -n and -h, keys with -t and -k, -u, -f, -s and -c, uniq and neighbours, -c, -d, -u, the N most frequent and comm.",
+    "exercises": [
+      "regioes-sem-uniq",
+      "paginas-mais-pedidas",
+      "ranking-da-prova",
+      "preveja-uniq"
+    ]
+  },
+  {
+    "id": "tr-wc-head-tail",
+    "part": "guide",
+    "title": "tr, wc, head and tail",
+    "summary": "Swapping, deleting and squeezing characters, classes and accents, one word per line, counting with wc, the start and end of a file, skipping the header and the lines in the middle.",
+    "exercises": [
+      "preveja-wc",
+      "contar-registros",
+      "linhas-do-meio",
+      "minusculas-sem-cat"
+    ]
   }
 ]

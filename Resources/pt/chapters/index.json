@@ -118,5 +118,65 @@
       "array-vazio",
       "soma-da-coluna"
     ]
+  },
+  {
+    "id": "grep",
+    "part": "guide",
+    "title": "grep: buscar linhas",
+    "summary": "Texto fixo e padrões, -i, -v, -c, -n, -o, -w e -x, vários padrões, -F, contexto, vários arquivos e pastas, -q e o código de saída.",
+    "exercises": [
+      "acessos-do-ip",
+      "ha-erro-no-log",
+      "sem-wc",
+      "preveja-grep-c"
+    ]
+  },
+  {
+    "id": "regex",
+    "part": "guide",
+    "title": "Expressões regulares",
+    "summary": "Básica e estendida, . * ^ $, classes e classes POSIX, + ? {n,m}, grupos e alternativas, retrovisores, bordas de palavra, gulodice e como escapar.",
+    "exercises": [
+      "datas-no-texto",
+      "emails-no-texto",
+      "ips-no-texto",
+      "preveja-gulosa"
+    ]
+  },
+  {
+    "id": "cut-paste",
+    "part": "guide",
+    "title": "cut, paste e colunas",
+    "summary": "Campos e faixas com cut, -c por caractere, separadores repetidos, paste lado a lado e paste -s, column -t, join pela chave e rev para o último campo.",
+    "exercises": [
+      "preveja-espacos",
+      "logins-numa-linha",
+      "extensao-do-arquivo",
+      "notas-com-nome"
+    ]
+  },
+  {
+    "id": "sort-uniq",
+    "part": "guide",
+    "title": "sort e uniq: ordenar e contar",
+    "summary": "Ordem de texto e o idioma, -n e -h, chaves com -t e -k, -u, -f, -s e -c, uniq e os vizinhos, -c, -d, -u, os N mais frequentes e comm.",
+    "exercises": [
+      "regioes-sem-uniq",
+      "paginas-mais-pedidas",
+      "ranking-da-prova",
+      "preveja-uniq"
+    ]
+  },
+  {
+    "id": "tr-wc-head-tail",
+    "part": "guide",
+    "title": "tr, wc, head e tail",
+    "summary": "Trocar, apagar e espremer caracteres, classes e acentos, uma palavra por linha, contar com wc, o começo e o fim de um arquivo, pular o cabeçalho e as linhas do meio.",
+    "exercises": [
+      "preveja-wc",
+      "contar-registros",
+      "linhas-do-meio",
+      "minusculas-sem-cat"
+    ]
   }
 ]
