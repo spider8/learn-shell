@@ -10,5 +10,53 @@
       "codigo-de-saida",
       "preveja-printf"
     ]
+  },
+  {
+    "id": "variaveis",
+    "part": "course",
+    "title": "Variables and quoting",
+    "summary": "Assignment, double and single quotes, word splitting, $( ), arithmetic with $(( )) and read.",
+    "exercises": [
+      "repita-a-linha",
+      "total-do-pedido",
+      "media-das-notas",
+      "preveja-chaves"
+    ]
+  },
+  {
+    "id": "argumentos",
+    "part": "course",
+    "title": "Script arguments",
+    "summary": "$1, $#, \"$@\" and $*, shift, default values and the usage message.",
+    "exercises": [
+      "saudar-todos",
+      "copia-de-seguranca",
+      "lista-com-titulo",
+      "preveja-contagem"
+    ]
+  },
+  {
+    "id": "condicionais",
+    "part": "course",
+    "title": "Conditionals",
+    "summary": "if and the exit status, [ ], [[ ]], (( )), && and ||, elif and case.",
+    "exercises": [
+      "tipo-do-caminho",
+      "sim-ou-nao",
+      "situacao-do-aluno",
+      "preveja-comparacoes"
+    ]
+  },
+  {
+    "id": "lacos",
+    "part": "course",
+    "title": "Loops",
+    "summary": "for over lists, arguments and globs, while read line by line, CSV fields, break and continue.",
+    "exercises": [
+      "nomes-dos-usuarios",
+      "valor-da-config",
+      "conte-sem-laco",
+      "preveja-cano"
+    ]
   }
 ]

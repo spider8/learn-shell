@@ -10,5 +10,53 @@
       "codigo-de-saida",
       "preveja-printf"
     ]
+  },
+  {
+    "id": "variaveis",
+    "part": "course",
+    "title": "Variáveis e aspas",
+    "summary": "Atribuição, aspas duplas e simples, divisão em palavras, $( ), contas com $(( )) e read.",
+    "exercises": [
+      "repita-a-linha",
+      "total-do-pedido",
+      "media-das-notas",
+      "preveja-chaves"
+    ]
+  },
+  {
+    "id": "argumentos",
+    "part": "course",
+    "title": "Argumentos do script",
+    "summary": "$1, $#, \"$@\" e $*, shift, valores padrão e a mensagem de uso.",
+    "exercises": [
+      "saudar-todos",
+      "copia-de-seguranca",
+      "lista-com-titulo",
+      "preveja-contagem"
+    ]
+  },
+  {
+    "id": "condicionais",
+    "part": "course",
+    "title": "Condicionais",
+    "summary": "if e o código de saída, [ ], [[ ]], (( )), && e ||, elif e case.",
+    "exercises": [
+      "tipo-do-caminho",
+      "sim-ou-nao",
+      "situacao-do-aluno",
+      "preveja-comparacoes"
+    ]
+  },
+  {
+    "id": "lacos",
+    "part": "course",
+    "title": "Laços",
+    "summary": "for em listas, argumentos e globs, while read linha a linha, campos de CSV, break e continue.",
+    "exercises": [
+      "nomes-dos-usuarios",
+      "valor-da-config",
+      "conte-sem-laco",
+      "preveja-cano"
+    ]
   }
 ]
