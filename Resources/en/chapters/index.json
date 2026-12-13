@@ -58,5 +58,65 @@
       "conte-sem-laco",
       "preveja-cano"
     ]
+  },
+  {
+    "id": "funcoes",
+    "part": "course",
+    "title": "Functions",
+    "summary": "Declaring and calling, their own arguments, local, returning text with $( ) and a status with return, predicates and a function for giving up.",
+    "exercises": [
+      "shell-do-usuario",
+      "tabuada",
+      "mensagem-no-resultado",
+      "preveja-contador"
+    ]
+  },
+  {
+    "id": "expansoes",
+    "part": "course",
+    "title": "Expansions",
+    "summary": "Length and slices, trimming with # and %, replacing with /, default values, braces and globs.",
+    "exercises": [
+      "preveja-cortes",
+      "troca-extensao",
+      "fotos-numeradas",
+      "nome-sem-pasta"
+    ]
+  },
+  {
+    "id": "redirecionamento",
+    "part": "course",
+    "title": "Redirection and pipes",
+    "summary": "The three channels, >, >>, <, 2>&1 and its order, here documents, a pipeline's status, tee, <( ) and groups.",
+    "exercises": [
+      "preveja-ordem",
+      "gerar-config",
+      "log-da-conferencia",
+      "sem-cat"
+    ]
+  },
+  {
+    "id": "arrays",
+    "part": "course",
+    "title": "Arrays",
+    "summary": "Lists in one variable, \"${a[@]}\", +=, slices, arrays from commands, files with spaces and life without declare -A.",
+    "exercises": [
+      "preveja-array",
+      "ao-contrario",
+      "coluna-por-nome",
+      "lista-de-arquivos"
+    ]
+  },
+  {
+    "id": "robustez",
+    "part": "course",
+    "title": "Robust scripts",
+    "summary": "set -e and its limits, set -u, pipefail, trap and mktemp, messages and exit statuses, bash -x and a complete script.",
+    "exercises": [
+      "preveja-set-e",
+      "regiao-sem-vendas",
+      "array-vazio",
+      "soma-da-coluna"
+    ]
   }
 ]

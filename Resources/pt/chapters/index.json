@@ -58,5 +58,65 @@
       "conte-sem-laco",
       "preveja-cano"
     ]
+  },
+  {
+    "id": "funcoes",
+    "part": "course",
+    "title": "Funções",
+    "summary": "Declarar e chamar, argumentos próprios, local, devolver texto com $( ) e código com return, predicados e uma função para desistir.",
+    "exercises": [
+      "shell-do-usuario",
+      "tabuada",
+      "mensagem-no-resultado",
+      "preveja-contador"
+    ]
+  },
+  {
+    "id": "expansoes",
+    "part": "course",
+    "title": "Expansões",
+    "summary": "Tamanho e pedaços, cortar com # e %, trocar com /, valores padrão, chaves e globs.",
+    "exercises": [
+      "preveja-cortes",
+      "troca-extensao",
+      "fotos-numeradas",
+      "nome-sem-pasta"
+    ]
+  },
+  {
+    "id": "redirecionamento",
+    "part": "course",
+    "title": "Redirecionamento e pipes",
+    "summary": "Os três canais, >, >>, <, 2>&1 e a ordem, here-documents, o código de um pipeline, tee, <( ) e grupos.",
+    "exercises": [
+      "preveja-ordem",
+      "gerar-config",
+      "log-da-conferencia",
+      "sem-cat"
+    ]
+  },
+  {
+    "id": "arrays",
+    "part": "course",
+    "title": "Arrays",
+    "summary": "Listas numa variável, \"${a[@]}\", +=, fatias, arrays a partir de comandos, arquivos com espaço e a vida sem declare -A.",
+    "exercises": [
+      "preveja-array",
+      "ao-contrario",
+      "coluna-por-nome",
+      "lista-de-arquivos"
+    ]
+  },
+  {
+    "id": "robustez",
+    "part": "course",
+    "title": "Scripts robustos",
+    "summary": "set -e e os limites dele, set -u, pipefail, trap e mktemp, mensagens e códigos de saída, bash -x e um script completo.",
+    "exercises": [
+      "preveja-set-e",
+      "regiao-sem-vendas",
+      "array-vazio",
+      "soma-da-coluna"
+    ]
   }
 ]
