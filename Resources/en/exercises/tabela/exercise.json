@@ -1,5 +1,6 @@
 {
   "title": "Price table",
+  "file": "table.sh",
   "concept": "printf with width and alignment",
   "kind": "write",
   "summary": "Use `printf` to print this table, with the name in 10 columns aligned left, one space, and the price in 7 columns aligned right:\n\n```text\nitem         price\npen           2.50\nnotebook     18.90\nbackpack    129.00\n```",

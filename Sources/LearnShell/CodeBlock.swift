@@ -38,7 +38,7 @@ struct CodeBlock: View {
                     StagesView(stages: stages).padding(12)
                 } else if let outcome {
                     Divider().overlay(Theme.hairline)
-                    RunOutput(outcome: outcome, fileName: CodeExample.fileName, compact: true)
+                    RunOutput(outcome: outcome, fileName: CodeExample.fileName(app.language), compact: true)
                         .padding(12)
                 }
             }
@@ -117,8 +117,9 @@ struct CodeBlock: View {
         let source = example.source
         let runner = app.runner
         let files = app.course.dataFiles
+        let fileName = CodeExample.fileName(app.language)
         Task {
-            let result = await runner.run(source, fileName: CodeExample.fileName, files: files)
+            let result = await runner.run(source, fileName: fileName, files: files)
             outcome = example.localize(result)
             running = false
         }

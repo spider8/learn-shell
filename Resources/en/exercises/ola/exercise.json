@@ -1,5 +1,6 @@
 {
   "title": "Hello, shell",
+  "file": "hello.sh",
   "concept": "echo and the first script",
   "kind": "write",
   "summary": "Write a script that prints exactly these two lines:\n\n```text\nHello, shell!\nMy first script.\n```",

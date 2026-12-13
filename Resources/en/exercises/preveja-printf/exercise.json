@@ -1,5 +1,6 @@
 {
   "title": "What comes out?",
+  "file": "predict-printf.sh",
   "concept": "echo -n and printf reusing its template",
   "kind": "predict",
   "summary": "Without running it, say what this script prints.",

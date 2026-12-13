@@ -185,7 +185,7 @@ func predictionMatchesBash(_ exercise: Exercise) async throws {
         for chapter in courses[language]!.chapters {
             for (index, example) in CodeExample.all(in: chapter.text).enumerated() where example.runnable {
                 let name = "\(language.rawValue)/\(chapter.id), exemplo \(index + 1)"
-                let outcome = await runner.run(example.source, fileName: CodeExample.fileName, files: files)
+                let outcome = await runner.run(example.source, fileName: CodeExample.fileName(language), files: files)
                 guard let process = outcome.process else {
                     Issue.record("\(name) não rodou: \(outcome.errors.map(\.rendered).joined(separator: "\n"))")
                     continue

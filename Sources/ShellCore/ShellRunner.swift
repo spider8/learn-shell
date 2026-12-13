@@ -120,7 +120,7 @@ public actor ShellRunner {
             for index in trace.stages.indices {
                 group.addTask {
                     let script = trace.script(through: index)
-                    let outcome = await self.run(script, fileName: CodeExample.fileName, files: files)
+                    let outcome = await self.run(script, fileName: CodeExample.fileName(self.language), files: files)
                     return StageResult(index: index, command: trace.stages[index], process: outcome.process)
                 }
             }

@@ -42,6 +42,14 @@ import Testing
         }
     }
 
+    /// O aluno vê o nome do arquivo nas mensagens do bash: no curso em inglês, ele é inglês.
+    @Test func englishFilesHaveEnglishNames() {
+        for (a, b) in zip(pt.exercises, en.exercises) {
+            #expect(a.fileName != b.fileName, "\(a.id): o arquivo em inglês precisa de \"file\"")
+            #expect(b.fileName.wholeMatch(of: /[a-z][a-z0-9-]*\.sh/) != nil, "\(b.id): \(b.fileName)")
+        }
+    }
+
     func shape(_ text: String) -> [String] {
         CodeExample.all(in: text).map {
             "\($0.language) \($0.mode) \($0.fails) \($0.expectedError != nil) \($0.pipeline?.stages.count ?? 0)"

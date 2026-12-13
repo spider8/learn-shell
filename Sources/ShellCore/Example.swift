@@ -30,7 +30,9 @@ public struct CodeExample: Sendable, Hashable {
     public let pipeline: PipelineTrace?
 
     /// O nome do script na pasta da rodada, e nas mensagens do bash.
-    public static let fileName = "exemplo.sh"
+    public static func fileName(_ language: AppLanguage) -> String {
+        language == .pt ? "exemplo.sh" : "example.sh"
+    }
 
     /// `info` é o que vem depois das crases: `bash`, `bash,falha`, `bash,erro:trecho`,
     /// `bash,ignore`, `text`.
@@ -89,7 +91,7 @@ public struct CodeExample: Sendable, Hashable {
     public func localize(_ outcome: RunOutcome) -> RunOutcome {
         guard !shownLine.isEmpty else { return outcome }
         let diagnostics = outcome.diagnostics.map { d -> Diagnostic in
-            guard let line = d.line, d.file == Self.fileName, line >= 1, line <= shownLine.count,
+            guard let line = d.line, AppLanguage.allCases.contains(where: { d.file == Self.fileName($0) }), line >= 1, line <= shownLine.count,
                   let shown = shownLine[line - 1] else { return d }
             return Diagnostic(id: d.id, level: d.level, source: d.source, message: d.message, file: d.file,
                               line: shown + 1, column: d.column, code: d.code,
