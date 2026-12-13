@@ -61,7 +61,7 @@ Hints open one at a time. The solution is one click away, with a confirmation, a
 | 2 | Where the name ends | Predict | braces and single quotes |
 | 3 | Greet everyone | Write | "\$@", printf and the usage message |
 | 3 | Backup copy | Fix it | quoted arguments and default values |
-| 3 | Titled list | Write | shift, \$# and "\$@" |
+| 3 | Titled list | Write | `shift`, `$#` and `"$@"` |
 | 3 | How many arguments? | Predict | \$\* with and without quotes |
 | 4 | File or folder? | Fix it | quotes inside [ ] |
 | 4 | Yes or no | Write | case with alternatives |

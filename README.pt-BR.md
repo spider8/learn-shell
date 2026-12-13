@@ -61,7 +61,7 @@ As dicas abrem uma de cada vez. A solução fica a um clique, com confirmação,
 | 2 | Onde o nome termina | Preveja | chaves e aspas simples |
 | 3 | Cumprimente todos | Escreva | "\$@", printf e a mensagem de uso |
 | 3 | Cópia de segurança | Conserte | argumentos com aspas e valor padrão |
-| 3 | Lista com título | Escreva | shift, \$# e "\$@" |
+| 3 | Lista com título | Escreva | `shift`, `$#` e `"$@"` |
 | 3 | Quantos argumentos? | Preveja | \$\* com e sem aspas |
 | 4 | Arquivo ou pasta? | Conserte | aspas dentro de [ ] |
 | 4 | Sim ou não | Escreva | case com alternativas |
