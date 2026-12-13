@@ -278,8 +278,8 @@ struct ShellStatus: View {
                         Label(app.t("ShellCheck not found", "ShellCheck não encontrado"), systemImage: "minus.circle")
                             .font(.body.weight(.semibold))
                             .foregroundStyle(Theme.secondary)
-                        Text(app.t("Optional. It points out likely bugs in the Playground. Install it with `\(ShellInfo.shellcheckInstallCommand)`.",
-                                   "Opcional. Ele aponta defeitos prováveis no Rascunho. Instale com `\(ShellInfo.shellcheckInstallCommand)`."))
+                        Text(LocalizedStringKey(app.t("Optional. It points out likely bugs in the Playground. Install it with `\(ShellInfo.shellcheckInstallCommand)`.",
+                                                      "Opcional. Ele aponta defeitos prováveis no Rascunho. Instale com `\(ShellInfo.shellcheckInstallCommand)`.")))
                             .font(.callout)
                             .foregroundStyle(Theme.secondary)
                             .fixedSize(horizontal: false, vertical: true)

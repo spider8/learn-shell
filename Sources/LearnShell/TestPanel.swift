@@ -124,7 +124,7 @@ private struct RunSummary: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(text).fontWeight(.semibold).foregroundStyle(Theme.text)
-                    Text(session.nextExercise.map { lang.t("Next: \($0.title).", "Próximo: \($0.title).") }
+                    Text(session.nextExercise.map { lang.t("Next: ", "Próximo: ") + $0.title.sentence }
                          ?? lang.t("You have finished every exercise.", "Você terminou todos os exercícios."))
                         .font(.callout)
                         .foregroundStyle(Theme.secondary)
@@ -507,4 +507,9 @@ struct Notice<Content: View>: View {
         .card(radius: Theme.innerRadius, fill: color.opacity(0.08))
         .frame(maxHeight: .infinity, alignment: .top)
     }
+}
+
+private extension String {
+    /// Termina com ponto, a menos que já termine com pontuação ("O que sai?").
+    var sentence: String { last.map { ".?!".contains($0) } == true ? self : self + "." }
 }

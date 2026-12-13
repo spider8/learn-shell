@@ -105,8 +105,11 @@ struct CodeBlock: View {
 
     /// O que esperar do exemplo, quando ele não termina bem de propósito.
     private var note: String? {
-        if example.fails || example.expectedError != nil {
+        if example.fails {
             return lang.t("This example fails on purpose.", "Este exemplo falha de propósito.")
+        }
+        if example.expectedError != nil {
+            return lang.t("This example writes an error on purpose.", "Este exemplo dá um erro de propósito.")
         }
         return nil
     }
