@@ -123,13 +123,15 @@ private struct ChapterCard: View {
     var body: some View {
         Button { app.route = .chapter(chapter.id) } label: {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline) {
-                    LabelText(app.shortName(chapter), color: Theme.link)
-                    Spacer()
-                    if app.progress.isRead(chapter.id) {
-                        Image(systemName: "book.closed.fill").foregroundStyle(Theme.pass).accessibilityLabel(app.t("read", "lido"))
+                // O selo de lido fica por cima, sem empurrar a linha: os cartões lado a lado
+                // começam na mesma altura, lidos ou não.
+                LabelText(app.shortName(chapter), color: Theme.link)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .overlay(alignment: .trailing) {
+                        if app.progress.isRead(chapter.id) {
+                            Image(systemName: "book.closed.fill").foregroundStyle(Theme.pass).accessibilityLabel(app.t("read", "lido"))
+                        }
                     }
-                }
                 Text(chapter.title).font(.title3.weight(.semibold)).foregroundStyle(Theme.text)
                 Text(chapter.summary)
                     .font(.callout)

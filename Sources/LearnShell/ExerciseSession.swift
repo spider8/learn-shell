@@ -88,6 +88,9 @@ final class ExerciseSession {
     func showPrevious() { previousExercise.map { app.route = .exercise($0.id) } }
     func showChapter() { app.route = .chapter(exercise.chapter) }
 
+    /// O exercício é de um guia a fundo, e não de um capítulo do curso.
+    var fromGuide: Bool { app.course.chapter(id: exercise.chapter)?.part == .guide }
+
     var canReset: Bool { code != exercise.starter }
     var confirmingReset = false
 

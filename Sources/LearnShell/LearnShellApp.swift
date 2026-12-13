@@ -227,7 +227,7 @@ struct Sidebar: View {
                 SidebarLabel(title: app.t("Playground", "Rascunho"), symbol: "square.and.pencil")
             }
             ForEach(app.course.chapters) { chapter in
-                Section(chapter.part == .course ? "\(chapter.number). \(chapter.title)" : app.t("Guide \(chapter.number): ", "Guia \(chapter.number): ") + chapter.title) {
+                Section(chapter.part == .course ? "\(chapter.number). \(chapter.title)" : app.t("Guide \(chapter.number) · ", "Guia \(chapter.number) · ") + chapter.title) {
                     NavigationLink(value: Route.chapter(chapter.id)) {
                         Label {
                             HStack(spacing: 6) {

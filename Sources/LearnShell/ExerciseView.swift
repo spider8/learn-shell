@@ -274,7 +274,7 @@ struct ExerciseCommands: Commands {
                 .disabled(session?.canReset != true || predicts)
             Button(language.t("Show Solution", "Mostrar a solução")) { session?.requestSolution() }
                 .disabled(session == nil || predicts)
-            Button(language.t("Read the Chapter", "Ler o capítulo")) { session?.showChapter() }
+            Button(session?.fromGuide == true ? language.t("Read the Guide", "Ler o guia") : language.t("Read the Chapter", "Ler o capítulo")) { session?.showChapter() }
                 .disabled(session == nil)
             Divider()
             Button(language.t("Previous Exercise", "Exercício anterior")) { session?.showPrevious() }

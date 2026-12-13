@@ -57,9 +57,13 @@ struct ExerciseInspector: View {
                     if !exercise.hints.isEmpty { hints }
                     if let chapter = app.course.chapter(id: exercise.chapter) {
                         VStack(alignment: .leading, spacing: 8) {
-                            LabelText(app.t("From the chapter", "Do capítulo"))
+                            LabelText(chapter.part == .course ? app.t("From the chapter", "Do capítulo") : app.t("From the guide", "Do guia"))
                             Button { app.route = .chapter(chapter.id) } label: {
-                                Label("\(chapter.number). \(chapter.title)", systemImage: "book")
+                                if chapter.part == .course {
+                                    Label("\(chapter.number). \(chapter.title)", systemImage: "book")
+                                } else {
+                                    Label(chapter.title, systemImage: "text.magnifyingglass")
+                                }
                             }
                             .buttonStyle(.link)
                         }

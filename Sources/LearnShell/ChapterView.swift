@@ -85,7 +85,8 @@ struct ChapterView: View {
             }
             if let next = nextChapter {
                 Button { app.route = .chapter(next.id) } label: {
-                    Label(app.t("Next chapter: ", "Próximo capítulo: ") + next.title, systemImage: "arrow.right")
+                    Label((next.part == .course ? app.t("Next chapter: ", "Próximo capítulo: ") : app.t("Next guide: ", "Próximo guia: ")) + next.title,
+                          systemImage: "arrow.right")
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -149,7 +150,7 @@ struct ChapterInspector: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 2) {
-                    LabelText(app.t("In this chapter", "Neste capítulo")).padding(.bottom, 6)
+                    LabelText(chapter.part == .course ? app.t("In this chapter", "Neste capítulo") : app.t("In this guide", "Neste guia")).padding(.bottom, 6)
                     ForEach(headings, id: \.self) { heading in
                         row(heading) { app.readingJump = heading }
                     }
