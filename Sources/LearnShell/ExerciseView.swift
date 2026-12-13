@@ -1,0 +1,305 @@
+import AppKit
+import SwiftUI
+import ShellCore
+
+/// Um exercício: o editor em cima e, embaixo, os testes ou os erros de sintaxe. O enunciado
+/// e as dicas ficam no painel da direita.
+struct ExerciseView: View {
+    @Environment(AppModel.self) private var app
+    @Bindable var session: ExerciseSession
+    @State private var revealLine: LineReveal?
+    @Environment(\.textScale) private var scale
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ExerciseHeader(session: session)
+            Divider().overlay(Theme.hairline)
+            if session.exercise.kind == .predict {
+                // O script não muda, então ocupa só a altura das suas linhas: o espaço que sobra
+                // vai para as respostas, a explicação e a saída do bash.
+                VStack(spacing: 0) {
+                    CodeEditor(text: .constant(session.exercise.starter), marks: predictionMarks,
+                               revealLine: revealLine, editable: false) { session.runTests() }
+                        .frame(height: programHeight)
+                        .background(Theme.panel)
+                    Divider()
+                    PredictPanel(session: session) { revealLine = LineReveal(line: $0) }
+                        .frame(maxHeight: .infinity)
+                }
+            } else {
+                VSplitView {
+                    CodeEditor(text: $session.code, marks: session.marks, revealLine: revealLine) { session.runTests() }
+                        .frame(minHeight: 160, idealHeight: 380)
+                        .background(Theme.panel)
+                    // Contêiner fixo: o VSplitView desloca o editor quando a segunda metade troca de tipo.
+                    VStack(spacing: 0) {
+                        TestPanel(session: session) { revealLine = LineReveal(line: $0) }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(minHeight: 220, idealHeight: 320)
+                }
+            }
+        }
+        .toolbar { actions }
+        .focusedSceneValue(\.exercise, session)
+        .onChange(of: session.resultText) { _, text in
+            if let text { AccessibilityNotification.Announcement(text).post() }
+        }
+        .confirmationDialog(app.t("See the solution before you finish?", "Ver a solução antes de terminar?"),
+                            isPresented: $session.confirmingSolution) {
+            Button(app.t("See the Solution", "Ver a solução")) { session.openSolution() }
+            Button(app.t("Keep Trying", "Continuar tentando"), role: .cancel) {}
+        } message: {
+            Text(app.t("It will still be here later. A hint, or comparing what was expected with what came out, is usually enough.",
+                       "Ela continua aqui depois. Uma dica, ou comparar o esperado com o que saiu, costuma bastar."))
+        }
+        .confirmationDialog(app.t("Restore the starter code?", "Restaurar o código inicial?"), isPresented: $session.confirmingReset) {
+            Button(app.t("Restore", "Restaurar"), role: .destructive) { session.resetToStarter() }
+            Button(app.t("Cancel", "Cancelar"), role: .cancel) {}
+        } message: {
+            Text(app.t("Your code is replaced by the code the exercise started with.", "O seu código dá lugar ao do começo do exercício."))
+        }
+        .sheet(isPresented: $session.showingSolution) {
+            SolutionSheet(session: session)
+        }
+    }
+
+    private var programHeight: CGFloat {
+        let lines = session.exercise.starter.split(separator: "\n", omittingEmptySubsequences: false).count
+        return min(CGFloat(lines) * 13 * scale * 1.25 + 24, 320)
+    }
+
+    /// Depois da resposta, as reclamações do bash marcadas no script.
+    private var predictionMarks: [LineMark] {
+        guard let outcome = session.revealed else { return [] }
+        let file = session.exercise.fileName
+        return outcome.errors.compactMap { d in d.line(in: file).map { LineMark(line: $0, message: d.message, severity: .error) } }
+    }
+
+    // Os atalhos ficam no menu Exercício (ExerciseCommands), que chama as mesmas ações.
+    @ToolbarContentBuilder
+    private var actions: some ToolbarContent {
+        ToolbarSpacer(.flexible, placement: .primaryAction)
+        ToolbarItemGroup(placement: .primaryAction) {
+            Button { session.showPrevious() } label: {
+                Label(app.t("Previous Exercise", "Exercício anterior"), systemImage: "chevron.left")
+            }
+            .disabled(session.previousExercise == nil)
+            .help(session.previousExercise.map { app.t("Previous exercise: ", "Exercício anterior: ") + "\($0.title) (⌘[)" }
+                  ?? app.t("This is the first exercise", "Este é o primeiro exercício"))
+            Button { session.showNext() } label: {
+                Label(app.t("Next Exercise", "Próximo exercício"), systemImage: "chevron.right")
+            }
+            .disabled(session.nextExercise == nil)
+            .help(session.nextExercise.map { app.t("Next exercise: ", "Próximo exercício: ") + "\($0.title) (⌘])" }
+                  ?? app.t("This is the last exercise", "Este é o último exercício"))
+        }
+        if session.exercise.kind != .predict {
+        ToolbarSpacer(.fixed, placement: .primaryAction)
+        ToolbarItemGroup(placement: .primaryAction) {
+            Button { session.requestReset() } label: {
+                Label(app.t("Restore Starter Code", "Restaurar o código inicial"), systemImage: "arrow.counterclockwise")
+            }
+            .disabled(!session.canReset)
+            .help(app.t("Restore the starter code", "Restaurar o código inicial"))
+            Button { session.requestSolution() } label: {
+                Label(app.t("Show Solution", "Mostrar a solução"), systemImage: "eye")
+            }
+            .help(app.t("Show the reference solution", "Mostrar a solução de referência"))
+        }
+        }
+        ToolbarSpacer(.fixed, placement: .primaryAction)
+        ToolbarItem(placement: .primaryAction) {
+            if session.exercise.kind == .predict {
+                Button { session.answer() } label: {
+                    HStack(spacing: 6) {
+                        Label(app.t("Answer", "Responder"), systemImage: "checkmark").labelStyle(.titleAndIcon)
+                        KeyHint(keys: "⌘↩")
+                    }
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Theme.accent)
+                .disabled(session.choice == nil || session.answered != nil)
+                .accessibilityLabel(app.t("Answer", "Responder"))
+                .help(app.t("Answer and see what bash does (⌘↩)", "Responder e ver o que o bash faz (⌘↩)"))
+            } else {
+                Button { session.runTests() } label: {
+                    HStack(spacing: 6) {
+                        Label(app.t("Run Tests", "Testar"), systemImage: "play.fill").labelStyle(.titleAndIcon)
+                        KeyHint(keys: "⌘↩")
+                    }
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Theme.accent)
+                .accessibilityLabel(app.t("Run Tests", "Testar"))
+                .help(app.t("Run the script once per test (⌘↩)", "Rodar o script uma vez por teste (⌘↩)"))
+            }
+        }
+    }
+}
+
+private struct ExerciseHeader: View {
+    @Environment(AppModel.self) private var app
+    let session: ExerciseSession
+
+    var body: some View {
+        let exercise = session.exercise
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                LabelText(eyebrow, color: Theme.link)
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    // Com pouca largura, o conceito encolhe antes do título.
+                    Text(exercise.title).font(Theme.screenTitle).foregroundStyle(Theme.text).lineLimit(1)
+                        .layoutPriority(1)
+                    Text(exercise.concept)
+                        .font(.body)
+                        .foregroundStyle(Theme.secondary)
+                        .lineLimit(1)
+                        .help(exercise.concept)
+                }
+            }
+            Spacer(minLength: 12)
+            status
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
+    }
+
+    private var eyebrow: String {
+        let all = app.course.exercises
+        let n = (all.firstIndex(of: session.exercise) ?? 0) + 1
+        return "\(session.exercise.kind.label(app.language)) · \(session.exercise.fileName) · " + app.t("\(n) of \(all.count)", "\(n) de \(all.count)")
+    }
+
+    @ViewBuilder private var status: some View {
+        let saved = session.progress
+        if session.exercise.kind == .predict {
+            if session.answered == nil {
+                Pill(text: saved.solved ? app.t("Solved", "Resolvido") : app.t("Not answered", "Sem resposta"), color: saved.solved ? Theme.pass : Theme.secondary,
+                     symbol: saved.solved ? "checkmark" : nil)
+            } else if session.answeredRight {
+                Pill(text: app.t("Right", "Acertou"), color: Theme.pass, symbol: "checkmark")
+            } else {
+                Pill(text: app.t("Wrong", "Errou"), color: Theme.fail, symbol: "xmark")
+            }
+        } else if session.running {
+            Pill(text: app.t("Running", "Rodando"), color: Theme.secondary, symbol: "circle.dotted")
+        } else if session.finishedOnce, let violations = session.violations {
+            Pill(text: app.t("Uses ", "Usa ") + violations[0].word, color: Theme.fail, symbol: "nosign")
+        } else if session.finishedOnce, !session.parses {
+            Pill(text: app.t("Syntax error", "Erro de sintaxe"), color: Theme.fail, symbol: "exclamationmark.triangle.fill")
+        } else if session.allPassed || (!session.finishedOnce && saved.solved) {
+            Pill(text: app.t("Solved", "Resolvido"), color: Theme.pass, symbol: "checkmark")
+        } else if session.finishedOnce, session.failure == nil {
+            Pill(text: app.t("\(session.passedCount) of \(session.total) tests", "\(session.passedCount) de \(session.total) testes"), color: Theme.warn)
+        } else if saved.total > 0 {
+            Pill(text: app.t("\(saved.passed) of \(saved.total) tests", "\(saved.passed) de \(saved.total) testes"), color: Theme.warn)
+        } else {
+            Pill(text: session.total == 1 ? app.t("1 test", "1 teste") : app.t("\(session.total) tests", "\(session.total) testes"), color: Theme.secondary)
+        }
+    }
+}
+
+private struct SolutionSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(AppModel.self) private var app
+    @Environment(\.textScale) private var scale
+    let session: ExerciseSession
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 3) {
+                LabelText(app.t("Reference Solution", "Solução de referência"))
+                Text(session.exercise.title).font(.title2.weight(.semibold)).foregroundStyle(Theme.text)
+            }
+            ScrollView {
+                Text(CodePalette.attributed(session.exercise.solution, size: 12.5 * scale))
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+            }
+            .card(radius: Theme.innerRadius, fill: Theme.panel)
+            .frame(height: codeHeight)
+            HStack {
+                Button {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(session.exercise.solution, forType: .string)
+                } label: { Label(app.t("Copy", "Copiar"), systemImage: "doc.on.doc") }
+                Spacer()
+                Button(app.t("Close", "Fechar")) { dismiss() }
+                    .keyboardShortcut(.cancelAction)
+                Button(app.t("Load in Editor", "Carregar no editor")) {
+                    session.loadSolution()
+                    dismiss()
+                }
+                .keyboardShortcut(.defaultAction)
+                .help(app.t("Replaces your code with the solution", "Troca o seu código pela solução"))
+            }
+        }
+        .padding(20)
+        .frame(width: 680)
+    }
+
+    /// Do tamanho do código, até o ponto em que ele passa a rolar: a altura fixa de antes
+    /// deixava metade da folha vazia nas soluções curtas.
+    private var codeHeight: CGFloat {
+        let lines = session.exercise.solution.split(separator: "\n", omittingEmptySubsequences: false).count
+        return min(max(CGFloat(lines) * 12.5 * scale * 1.25 + 28, 140), 460)
+    }
+}
+
+extension FocusedValues {
+    /// O exercício aberto na janela da frente, publicado pela `ExerciseView`.
+    @Entry var exercise: ExerciseSession?
+    /// O Rascunho, quando ele é a tela aberta.
+    @Entry var playground: Playground?
+}
+
+/// Os menus Exercício e Rascunho. Fora da tela deles os itens ficam desligados, e um item
+/// desligado deixa o ⌘↩ passar para o outro.
+struct ExerciseCommands: Commands {
+    let language: AppLanguage
+    @FocusedValue(\.exercise) private var session
+    @FocusedValue(\.playground) private var playground
+
+    private var predicts: Bool { session?.exercise.kind == .predict }
+
+    var body: some Commands {
+        CommandMenu(language.t("Exercise", "Exercício")) {
+            Button(predicts ? language.t("Answer", "Responder") : language.t("Run Tests", "Testar")) { session?.runTests() }
+                .keyboardShortcut(.return, modifiers: .command)
+                .disabled(session == nil)
+            Divider()
+            Button(language.t("Restore Starter Code…", "Restaurar o código inicial…")) { session?.requestReset() }
+                .disabled(session?.canReset != true || predicts)
+            Button(language.t("Show Solution", "Mostrar a solução")) { session?.requestSolution() }
+                .disabled(session == nil || predicts)
+            Button(language.t("Read the Chapter", "Ler o capítulo")) { session?.showChapter() }
+                .disabled(session == nil)
+            Divider()
+            Button(language.t("Previous Exercise", "Exercício anterior")) { session?.showPrevious() }
+                .keyboardShortcut("[", modifiers: .command)
+                .disabled(session?.previousExercise == nil)
+            Button(language.t("Next Exercise", "Próximo exercício")) { session?.showNext() }
+                .keyboardShortcut("]", modifiers: .command)
+                .disabled(session?.nextExercise == nil)
+        }
+        CommandMenu(language.t("Playground", "Rascunho")) {
+            Button(language.t("Run", "Executar")) { playground?.run() }
+                .keyboardShortcut(.return, modifiers: .command)
+                .disabled(playground == nil)
+        }
+    }
+}
+
+extension Exercise.Kind {
+    /// O ícone do tipo, na barra lateral e nos links dos capítulos.
+    var symbol: String {
+        switch self {
+        case .fix: "wrench.adjustable"
+        case .write: "chevron.left.forwardslash.chevron.right"
+        case .predict: "questionmark.bubble"
+        case .refactor: "arrow.triangle.2.circlepath"
+        }
+    }
+}

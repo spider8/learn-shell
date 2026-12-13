@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ola-shell",
+    "part": "course",
+    "title": "Olá, shell",
+    "summary": "Comandos, argumentos, printf, o arquivo de script e o código de saída.",
+    "exercises": [
+      "ola",
+      "tabela",
+      "codigo-de-saida",
+      "preveja-printf"
+    ]
+  }
+]
