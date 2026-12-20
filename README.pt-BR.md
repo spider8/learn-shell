@@ -37,7 +37,7 @@ Faz parte do [Learn Things](https://github.com/spider8/learn-things/blob/main/RE
 
 Um capítulo é uma coluna estreita de texto com blocos de código no meio. Um bloco com **Executar** vai para o bash numa pasta temporária nova, com os arquivos de exemplo do curso, e a saída, a saída de erro e o código de saída aparecem embaixo dele. **Abrir no Rascunho** copia o bloco para o Rascunho. O painel da direita lista as seções do capítulo e os quatro exercícios dele.
 
-![O guia Receitas com Etapas aberto no primeiro pipeline, que acha os cinco IPs que mais acessam o access.log: o que sai depois do cut, depois do sort, depois do uniq -c](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/pt-BR/courses/shell/guide.png)
+![O guia Receitas com Etapas aberto no primeiro pipeline, que acha os cinco IPs que mais acessam o access.log: o que sai depois de cada comando, do cut ao head -5](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/pt-BR/courses/shell/guide.png)
 
 **Etapas** roda o último pipeline do bloco um pedaço de cada vez: o primeiro comando sozinho, depois os dois primeiros, e assim por diante, para você ver os dados mudarem de forma a cada `|`. O botão só aparece quando as etapas do código que roda batem com o código da página.
 
@@ -117,7 +117,7 @@ O Shell divide as telas com o Rust e o Go: o leitor de capítulos, o editor e o 
 
 Aprenda shell é um dos nove cursos do [Learn Things](https://github.com/spider8/learn-things/blob/main/README.pt-BR.md), um app nativo para macOS. Os cursos dividem a mesma janela e, com ela, o histórico de estudo, a busca em todos os cursos, os marcadores, as anotações e uma revisão diária dos exercícios e perguntas de SQL, Parsers, Rust, Go e Shell. O curso e o código dele moram naquele repositório.
 
-**Baixe** o app na [release mais recente](https://github.com/spider8/learn-things/releases/latest): macOS 26 ou mais novo, em Apple silicon. O app é assinado, mas não é notarizado pela Apple, então na primeira vez o macOS se recusa a abri-lo: abra **Ajustes do Sistema › Privacidade e Segurança** e clique em **Abrir Mesmo Assim**. As notas da release têm o passo a passo.
+**Baixe** o app na [release mais recente](https://github.com/spider8/learn-things/releases/latest): macOS 26 ou mais novo, em Apple silicon. O app é assinado, mas não é notarizado pela Apple, então na primeira vez o macOS se recusa a abri-lo: abra **Ajustes do Sistema › Privacidade e Segurança** e clique em **Abrir Mesmo Assim**, que pede uma vez a senha de um administrador. As notas da release têm o passo a passo.
 
 **Ou compile** com Swift 6.2 (Xcode 26 ou as ferramentas de linha de comando equivalentes):
 

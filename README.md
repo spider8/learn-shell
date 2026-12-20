@@ -37,7 +37,7 @@ Part of [Learn Things](https://github.com/spider8/learn-things/blob/main/README.
 
 A chapter is a narrow column of text with code blocks in it. A block with **Run** goes to bash in a new temporary folder that holds the course's sample files, and the output, the error output and the exit status appear below it. **Open in Playground** copies the block to the Playground. The panel on the right lists the chapter's sections and its four exercises.
 
-![The Recipes guide with Stages open on its first pipeline, which finds the five busiest IPs in access.log: what comes out after cut, then after sort, then after uniq -c](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/guide.png)
+![The Recipes guide with Stages open on its first pipeline, which finds the five busiest IPs in access.log: what comes out after each command, from cut to head -5](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/guide.png)
 
 **Stages** runs the last pipeline of the block one prefix at a time: the first command alone, then the first two, and so on, so you see the data change shape at each `|`. The button appears only when the stages of the code that runs match the code on the page.
 
@@ -117,7 +117,7 @@ Shell shares its screens with Rust and Go: the chapter reader, the exercise edit
 
 Learn Shell is one of the nine courses of [Learn Things](https://github.com/spider8/learn-things), a native macOS app. The courses share one window, and with it the study history, search across every course, bookmarks and notes, and a daily review of the exercises and questions in SQL, Parsers, Rust, Go and Shell. The course and its code live in that repository.
 
-**Download** the app from the [latest release](https://github.com/spider8/learn-things/releases/latest): macOS 26 or later, on Apple silicon. The app is signed but not notarized by Apple, so the first time macOS refuses to open it: open **System Settings › Privacy & Security** and click **Open Anyway**. The release notes have the steps.
+**Download** the app from the [latest release](https://github.com/spider8/learn-things/releases/latest): macOS 26 or later, on Apple silicon. The app is signed but not notarized by Apple, so the first time macOS refuses to open it: open **System Settings › Privacy & Security** and click **Open Anyway**, which asks for an administrator's password once. The release notes have the steps.
 
 **Or build it** with Swift 6.2 (Xcode 26 or the matching command line tools):
 
