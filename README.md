@@ -1,234 +1,151 @@
-<p align="center"><img src="docs/icon.png" width="160" alt="Learn Shell icon"></p>
+<!-- Generated from https://github.com/spider8/learn-things/tree/main/docs/courses/shell. Edit it there; this file is overwritten. -->
 
 <h1 align="center">Learn Shell</h1>
 
-<p align="center"><em>Shell scripting with bash at your side</em></p>
+<p align="center"><em>shell scripting with the bash that comes with your Mac</em></p>
 
 <p align="center"><strong>English</strong> · <a href="README.pt-BR.md">Português</a></p>
 
 <p align="center">
-A native macOS app for learning shell scripting by reading short chapters, running every example<br>
-and solving exercises whose tests run your script with the bash and the text tools already on your Mac.
+A macOS course in shell scripting: short chapters whose examples run where you read them,<br>
+guides to grep, sed, awk and the other text tools, and exercises whose tests run your script<br>
+with <code>/bin/bash</code> 3.2 and the BSD tools in <code>/usr/bin</code>, the ones every Mac already has.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple" alt="macOS 26+">
-  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-0A84FF" alt="SwiftUI">
   <img src="https://img.shields.io/badge/bash-3.2-4EAA25?logo=gnubash&logoColor=white" alt="bash 3.2">
 </p>
 
-![Welcome](docs/screenshots/welcome.png)
+Part of [Learn Things](https://github.com/spider8/learn-things/blob/main/README.md), nine hands-on courses in one macOS app.
+
+![The Arrays chapter: a runnable example with its Run button, the chapter list in the sidebar and the chapter's sections and exercises in the panel](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/shell.png)
 
 ## What's inside
 
-- **10 chapters** for the language itself, from *Hello, shell* to *Robust scripts*, by way of variables and quoting, script arguments, conditionals, loops, functions, expansions, redirection and pipes, and arrays.
-- **9 guides** after the course, one per family of text tools: `grep`, regular expressions, `cut`/`paste`/`join`, `sort`/`uniq`, `tr`/`wc`/`head`/`tail`, `sed`, `awk`, `find`/`xargs`, and a page of recipes that combines them on real tasks (the busiest IPs in a log, totals per region, duplicate keys in a config file, a CSV from a log). Each guide ends with a cheat sheet.
-- **259 examples that run right there**, 27 of them made to fail or to print an error, because that's what the paragraph is about. When a block ends in a pipeline, **Stages** runs it one command at a time and shows the data changing shape after each `|`.
-- **76 exercises** of four kinds: **Write**, where you write the script until the tests pass; **Fix it**, where the script runs but does the wrong thing (or doesn't run at all); **Predict**, where you read a script and bet on what bash will print before you see it; and **Refactor**, where the script already works and has to keep working without a given word, such as `cat`, `uniq` or `while`.
-- **Playground:** a script of your own, with arguments and standard input, the same sample files as the course, and ShellCheck warnings if it's installed.
-- **Errors explained:** the most common messages from bash and the BSD tools (command not found, unbound variable, bad substitution, a bash 4 feature in bash 3.2, Windows line endings, `sed` and `awk` syntax errors and 17 others) come with a short explanation next to the original message.
-
-The whole app exists in English and in Brazilian Portuguese: interface, chapters, exercises, tests, file names and explanations. The **Language** menu switches on the spot, and each language keeps its own progress. On first launch the app follows the first preferred language in macOS (any Portuguese variant opens in Portuguese; everything else, in English). Nothing leaves your machine and nothing needs to be installed: the app runs `/bin/bash` 3.2.57, the bash that comes with macOS, and the BSD tools in `/usr/bin`, which is what your own scripts get on a Mac.
+- **10 chapters** on the language, from *Hello, shell* to *Robust scripts*, by way of variables and quoting, script arguments, conditionals, loops, functions, expansions, redirection and pipes, and arrays.
+- **9 deep guides**, one per family of text tools: `grep`, regular expressions, `cut`/`paste`/`join`, `sort`/`uniq`, `tr`/`wc`/`head`/`tail`, `sed`, `awk`, `find`/`xargs`, and *Recipes*, twelve real tasks on the course files, each one a pipeline. Every guide ends with a cheat sheet.
+- **259 examples that run on the page**, 27 of them written to fail or to print an error, because that is what the paragraph is about. When a block ends in a pipeline, **Stages** shows what comes out after each command.
+- **76 exercises**, four per chapter and guide, of four kinds: 30 **Write**, 19 **Fix it**, 18 **Predict** and 9 **Refactor**. Their 235 tests run your script with its own arguments, standard input and files.
+- **7 sample files** per language (a web server log, an app log, grades, a poem, a sales CSV, a config file and a `passwd`-style user list), the same data in chapters, exercises and the Playground.
+- **24 error explanations** for the messages bash and the BSD tools print most: `command not found`, `unbound variable`, `bad substitution`, a bash 4 feature on bash 3.2, Windows line endings, `sed` and `awk` syntax errors and the rest. Each one shows up under the original message.
+- **Playground:** a script of your own, with arguments, standard input and the sample files, and ShellCheck's warnings when it is installed.
 
 ## Chapters and guides
 
-Each page is a serif read in a narrow column. Shell blocks have **Run**: bash runs the example in a new temporary folder that holds the course's sample files (`access.log`, `app.log`, `grades.txt`, `poem.txt`, `sales.csv`, `server.conf` and `users.txt`), and the output, the error output and the exit status show up below it. Any example can be opened in the Playground to play with.
+A chapter is a narrow column of text with code blocks in it. A block with **Run** goes to bash in a new temporary folder that holds the course's sample files, and the output, the error output and the exit status appear below it. **Open in Playground** copies the block to the Playground. The panel on the right lists the chapter's sections and its four exercises.
 
-![The Loops chapter, with a while read example run](docs/screenshots/chapter.png)
+![The Recipes guide: the first pipeline, which finds the five busiest IPs in access.log, with its Run and Stages buttons](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/guide.png)
 
-The guides are written for the tools as they are on macOS. Where the BSD version differs from the GNU one that most tutorials assume (`sed -i ''`, `sed`'s `a\` on its own line, no `head -n -2`, no `gensub` in `awk`, `\d` that `grep` takes and `sed` doesn't), the guide says so and shows what works on the Mac.
+**Stages** runs the last pipeline of the block one prefix at a time: the first command alone, then the first two, and so on, so you see the data change shape at each `|`. The button appears only when the stages of the code that runs match the code on the page.
 
-![The Recipes guide, with a pipeline run stage by stage](docs/screenshots/stages.png)
+The guides are written for the tools as macOS has them. Where the BSD version differs from the GNU one most tutorials assume, the guide says so and shows what works on the Mac: `sed -i ''` and the error the GNU form gives, `a\` with the text on the next line, no `head -n -2`, `\d` that `grep` accepts and `sed` reads as a plain `d`, `awk` counting bytes where gawk counts letters. The chapters do the same for bash 4 features that 3.2 lacks, such as `declare -A`, `mapfile` and `${name,,}`.
 
 ## Exercises
 
-Each exercise is a `.sh` file. **⌘↩** checks the syntax with `bash -n` first, and then runs each test in its own temporary folder, with its own arguments, standard input and files, and a 3-second limit: a loop that never ends in one test doesn't take the others down with it. A test can check what the script prints, what it writes to standard error, its exit status, the files it leaves behind and the ones it should have deleted. When a test fails, the app shows what was expected and what came out, line by line.
+Each exercise is a `.sh` file. **Run Tests** (⌘↩) checks the syntax with `bash -n` first; a syntax error stops there, at the line bash complained about, and no test runs. Then each test runs the script in its own temporary folder, with its own arguments, standard input and files, all tests at once, each with a 3-second limit, so an endless loop in one test doesn't hold up the others. A test can check what the script prints, a piece of what it writes to standard error, its exit status, the files it leaves behind and the ones it should have deleted. A failed test shows what was wanted and what came out.
 
-![The exercise The final exam ranking, with a test showing the expected and the actual output](docs/screenshots/exercise.png)
+![The Fix it exercise The final exam ranking, run with its starter script: a failed test with the wanted and the actual output side by side](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/exercise.png)
 
-Hints open one at a time. The solution is one click away, with a confirmation, and can be loaded into the editor or just compared with yours. Exercises from a guide link back to it.
+Hints open one at a time. **Show Solution** asks first, then shows the reference script, which you can compare with yours or load into the editor. **Explain**, next to a failed test or a syntax error, asks the Mac's on-device model to explain it in plain words.
 
-| Where | Exercise | Kind | What it practices |
-| --- | --- | --- | --- |
-| 1 | Hello, shell | Write | echo and the first script |
-| 1 | Price table | Write | printf with width and alignment |
-| 1 | Fail properly | Fix it | standard error and exit |
-| 1 | What comes out? | Predict | echo -n and printf reusing its template |
-| 2 | Echo the line | Write | IFS= read -r and quoting |
-| 2 | Order total | Fix it | assignment and \$(( )) |
-| 2 | Grade average | Write | read with several names and decimal arithmetic |
-| 2 | Where the name ends | Predict | braces and single quotes |
-| 3 | Greet everyone | Write | "\$@", printf and the usage message |
-| 3 | Backup copy | Fix it | quoted arguments and default values |
-| 3 | Titled list | Write | `shift`, `$#` and `"$@"` |
-| 3 | How many arguments? | Predict | \$\* with and without quotes |
-| 4 | File or folder? | Fix it | quotes inside [ ] |
-| 4 | Yes or no | Write | case with alternatives |
-| 4 | Student status | Write | validating with =~ and comparing with (( )) |
-| 4 | Text, number or pattern | Predict | [[ ]] and (( )) comparing 10 and 9 |
-| 5 | User names | Fix it | while read instead of for over \$(cat) |
-| 5 | Configuration value | Write | while read with fields, continue and exit in a loop |
-| 5 | Count without a loop | Refactor | grep -c instead of a loop |
-| 5 | What is n? | Predict | the while after a \| |
-| 6 | Each user's shell | Write | a function that prints the result or returns 1 |
-| 6 | The times table that stops early | Fix it | local for the loop variable |
-| 6 | The message that got into the total | Fix it | a function's messages on standard error |
-| 6 | The counter that does not count | Predict | \$( ) runs the function in a copy of the shell |
-| 7 | One file, three cuts | Predict | % and %% and # from the start and the end |
-| 7 | Change the extension | Write | \${name%.\*} and the glob that matches nothing |
-| 7 | Numbered photos | Fix it | braces do not take variables |
-| 7 | Just the name | Refactor | \${path##\*/} and \${name%.\*} instead of basename and sed |
-| 8 | The order of redirections | Predict | > file 2>&1 and 2>&1 > file |
-| 8 | Make the config file | Write | a here document with variables and a \$ that stays |
-| 8 | The complaints that escaped the log | Fix it | > file 2>&1, in that order |
-| 8 | Without the cat | Refactor | the file goes straight to the command, no cat |
-| 9 | How many items? | Predict | "\${a[@]}", \${a[@]}, "\${a[\*]}" and \${#a} |
-| 9 | Backwards | Write | copying "\$@" into an array and walking the indexes |
-| 9 | A column by name | Write | read -a on the header and "\${!a[@]}" |
-| 9 | The list that fell apart | Fix it | a list of files in an array, not in a string |
-| 10 | Where set -e stops | Predict | set -e does not apply on the left of && |
-| 10 | The region that brings the script down | Fix it | a grep with no matches under set -e, and \|\| true |
-| 10 | Works on Linux, breaks on the Mac | Fix it | "\${a[@]}" on an empty array with set -u in bash 3.2 |
-| 10 | Column sum | Write | checking input, messages with the script's name and exit statuses |
-| Guide 1 | Hits from one IP | Write | -F and -w to search for an IP |
-| Guide 1 | Any ERROR in the log? | Fix it | grep -q in an if |
-| Guide 1 | Without wc | Refactor | grep -c instead of grep \| wc -l |
-| Guide 1 | Zero, but with which status? | Predict | grep -c and the exit status |
-| Guide 2 | Dates in the text | Write | grep -oE with {n} |
-| Guide 2 | Emails in the text | Write | POSIX classes and where the pattern ends |
-| Guide 2 | IPs in the text | Fix it | extended regex needs -E |
-| Guide 2 | Up to which quote? | Predict | .\* is greedy |
-| Guide 3 | Three spaces | Predict | cut and repeated separators |
-| Guide 3 | Logins on one line | Write | paste -s joins lines |
-| Guide 3 | The file extension | Fix it | rev \| cut \| rev takes the last field |
-| Guide 3 | Average with a name | Write | join with both inputs sorted |
-| Guide 4 | Without uniq | Refactor | sort -u instead of sort \| uniq |
-| Guide 4 | The most requested pages | Write | sort \| uniq -c \| sort with a tie-break |
-| Guide 4 | The final exam ranking | Fix it | sort -k with -n and the end of the key |
-| Guide 4 | uniq without sort | Predict | uniq only merges neighbours |
-| Guide 5 | How many lines? | Predict | wc -l counts line breaks |
-| Guide 5 | How many records? | Fix it | tail -n +2 skips the header |
-| Guide 5 | Lines in the middle | Write | head and tail together |
-| Guide 5 | Lowercase without cat | Refactor | tr only reads standard input: use < |
-| Guide 6 | p without -n | Predict | sed already prints every line; p prints it again |
-| Guide 6 | Change a config value | Write | sed -i '' with s, ^ and another delimiter |
-| Guide 6 | Dates in US format | Write | groups with sed -E, \1 and g |
-| Guide 6 | The database block, without a loop | Refactor | an address range /start/,/end/ with sed -n |
-| Guide 7 | Changing a field | Predict | changing a field rebuilds the line with OFS |
-| Guide 7 | Actions per user | Write | counting by group with an array, sub and sort |
-| Guide 7 | The region from the argument | Fix it | -v passes a shell variable into awk |
-| Guide 7 | The total without a loop | Refactor | summing with awk instead of a loop with bc |
-| Guide 8 | xargs two at a time | Predict | xargs splits on spaces and line breaks |
-| Guide 8 | Delete the temp files | Fix it | find -delete, or -print0 with xargs -0 |
-| Guide 8 | Files per extension | Write | find with sed, tr, sort and uniq -c |
-| Guide 8 | From .jpeg to .jpg | Write | find -print0 with while IFS= read -r -d '' and \${f%.jpeg} |
-| Guide 9 | Report by product | Write | summing by group with awk, printf and sorting on a numeric column |
-| Guide 9 | Each user's slowest request | Write | sed to extract, sort with two keys and awk for the first of each group |
-| Guide 9 | From log to CSV, without a loop | Refactor | awk with BEGIN, a filter and sub instead of a while read |
-| Guide 9 | Logins per shell | Write | collecting values per group in an array and sorting before and after |
+| | Chapter | Exercises |
+|---|---|---|
+| 1 | Hello, shell | Hello, shell *(write)* · Price table *(write)* · Fail properly *(fix it)* · What comes out? *(predict)* |
+| 2 | Variables and quoting | Echo the line *(write)* · Order total *(fix it)* · Grade average *(write)* · Where the name ends *(predict)* |
+| 3 | Script arguments | Greet everyone *(write)* · Backup copy *(fix it)* · Titled list *(write)* · How many arguments? *(predict)* |
+| 4 | Conditionals | File or folder? *(fix it)* · Yes or no *(write)* · Student status *(write)* · Text, number or pattern *(predict)* |
+| 5 | Loops | User names *(fix it)* · Configuration value *(write)* · Count without a loop *(refactor)* · What is n? *(predict)* |
+| 6 | Functions | Each user's shell *(write)* · The times table that stops early *(fix it)* · The message that got into the total *(fix it)* · The counter that does not count *(predict)* |
+| 7 | Expansions | One file, three cuts *(predict)* · Change the extension *(write)* · Numbered photos *(fix it)* · Just the name *(refactor)* |
+| 8 | Redirection and pipes | The order of redirections *(predict)* · Make the config file *(write)* · The complaints that escaped the log *(fix it)* · Without the cat *(refactor)* |
+| 9 | Arrays | How many items? *(predict)* · Backwards *(write)* · A column by name *(write)* · The list that fell apart *(fix it)* |
+| 10 | Robust scripts | Where set -e stops *(predict)* · The region that brings the script down *(fix it)* · Works on Linux, breaks on the Mac *(fix it)* · Column sum *(write)* |
+| Guide 1 | grep: finding lines | Hits from one IP *(write)* · Any ERROR in the log? *(fix it)* · Without wc *(refactor)* · Zero, but with which status? *(predict)* |
+| Guide 2 | Regular expressions | Dates in the text *(write)* · Emails in the text *(write)* · IPs in the text *(fix it)* · Up to which quote? *(predict)* |
+| Guide 3 | cut, paste and columns | Three spaces *(predict)* · Logins on one line *(write)* · The file extension *(fix it)* · Average with a name *(write)* |
+| Guide 4 | sort and uniq: sorting and counting | Without uniq *(refactor)* · The most requested pages *(write)* · The final exam ranking *(fix it)* · uniq without sort *(predict)* |
+| Guide 5 | tr, wc, head and tail | How many lines? *(predict)* · How many records? *(fix it)* · Lines in the middle *(write)* · Lowercase without cat *(refactor)* |
+| Guide 6 | sed: editing the stream | p without -n *(predict)* · Change a config value *(write)* · Dates in US format *(write)* · The database block, without a loop *(refactor)* |
+| Guide 7 | awk: columns and sums | Changing a field *(predict)* · Actions per user *(write)* · The region from the argument *(fix it)* · The total without a loop *(refactor)* |
+| Guide 8 | find and xargs: files in bulk | xargs two at a time *(predict)* · Delete the temp files *(fix it)* · Files per extension *(write)* · From .jpeg to .jpg *(write)* |
+| Guide 9 | Recipes | Report by product *(write)* · Each user's slowest request *(write)* · From log to CSV, without a loop *(refactor)* · Logins per shell *(write)* |
 
-In a **Predict** exercise, the script is read-only. Once you answer, the app shows whether you got it right, explains why and runs the script for real, with its output next to the explanation. In a **Refactor**, the forbidden words (outside comments and quoted strings) reject the answer before it runs, with the line of each one.
+In a **Predict** exercise the script is read-only and you pick one of four answers. **Answer** shows whether you got it right, why, and what bash did when it ran the script for real. Predictions come back in the daily review, answered right there with keys 1 to 4.
 
-![A Predict exercise answered wrong, with the explanation and what bash printed](docs/screenshots/predict.png)
+![The Predict exercise The order of redirections, answered wrong: the right answer, the explanation and what bash printed](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/predict.png)
+
+In a **Refactor** exercise the script already works and has to keep working without a given word, such as `cat`, `wc`, `uniq` or a `while` loop. The word counts only outside comments, quoted strings and here documents; when it is there, the script doesn't run, and each line that uses it is listed with the reason and a button that jumps to it.
+
+![The Refactor exercise Without wc, rejected: the line that still uses wc and why grep -c is enough](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/refactor.png)
 
 ## Playground
 
-![The Playground with the sample that reads lines from standard input](docs/screenshots/playground.png)
+![The Playground running the Hello, world sample, with ShellCheck's note on the ls in line 5 and the panel listing the samples and the files in the folder](https://raw.githubusercontent.com/spider8/learn-things/main/docs/screenshots/courses/shell/playground.png)
 
-The Playground runs `playground.sh` with the arguments and the standard input you type, in a new temporary folder with the sample files, which is also its `HOME`: an `rm` there touches nothing of yours. `bash -n` checks the syntax first, and with [ShellCheck](https://www.shellcheck.net) installed its warnings show up next to the lines they point at. Six samples are one click away. The script is stopped after 5 seconds. Script, input and arguments are saved between launches.
+The Playground runs one script with the arguments and the standard input you type. It runs in a new temporary folder with the sample files, which is also `HOME`: an `rm` there touches nothing of yours. `bash -n` checks the syntax first, and the script is stopped after 5 seconds. Six samples are a click away in the panel, from *Hello, world* to *The unquoted variable*. Script, input and arguments are saved between launches.
 
-## Running it
+ShellCheck is optional. The app looks for it in `/opt/homebrew/bin`, `/usr/local/bin` and `/opt/local/bin`, since an app opened from the Finder doesn't inherit the Terminal's `PATH`; when it finds it, its warnings appear next to the lines they point at, with a link to the ShellCheck wiki. Without it, the course works the same, the Playground shows only bash's own errors, and the Overview says ShellCheck wasn't found and how to install it (`brew install shellcheck`). Exercises never use it.
 
-Requirements: macOS 26 or later and Xcode 26 (or the Swift 6.2 toolchain). bash and the text tools come with macOS. ShellCheck is optional:
+Every script, in the Playground, the examples and the tests, gets an environment built from scratch: `PATH=/usr/bin:/bin:/usr/sbin:/sbin`, `LANG=en_US.UTF-8` and the run folder as `HOME` and `TMPDIR`. Nothing from Homebrew is on the `PATH`, so a script that leans on GNU tools in your Terminal may behave differently here, as it would on another Mac.
 
-```bash
-brew install shellcheck
-```
+## How it's checked
 
-The app looks for `shellcheck` in `/opt/homebrew/bin`, `/usr/local/bin` and `/opt/local/bin`. Without it, everything works, and the Playground just doesn't show its warnings.
+The Learn Things test suite checks, in English and in Portuguese, that:
 
-```bash
-git clone https://github.com/spider8/learn-shell.git
-```
+- the reference solution of each of the 58 exercises with tests passes them all, and prints nothing on standard error where the test expects nothing there;
+- each starter script fails: a **Fix it** may not even parse, and then its first error has an explanation; a **Refactor** is rejected for its forbidden word and passes the tests when that check is off;
+- 163 plausible wrong answers per language, spread over all 58 exercises, fail at least one test or are rejected, with the same file names in both languages;
+- the right answer to each of the 18 predictions is what bash prints for that script, and the right answer's position varies;
+- each of the 259 chapter examples does what its opening line says (exit status 0 and nothing on standard error, a failure, or the quoted error), and the last stage of every pipeline prints the same as the whole block;
+- a syntax error stops the run with the right line, runtime errors point at their line, and a script that never ends is stopped with its whole process group;
+- both languages have the same chapters, sections, examples, exercises, tests, hints and error explanations, with English file names in the English course and no words left over from the other language.
 
-```bash
-cd learn-shell && ./build.sh run
-```
-
-`build.sh` compiles in release mode, compiles the icon and assembles `build/Learn Shell.app`. With `run`, it also opens the app. You can open straight into a screen, for example `./build.sh run -route exercise:ola` or `-route chapter:awk` (the ids are the same in both languages). The other arguments are in the header of `build.sh`: `-lang en` or `-lang pt` (opens in that language for this run only, without changing the one picked in the menu), `-appearance light`, `-window 1160x732`, `-test solution` (runs the tests on launch, without saving to your progress), `-shellcheck missing` (pretends ShellCheck isn't installed) and `-anchor <title>` (scrolls the open chapter to that section).
-
-The window needs at least 1160 × 732 pt with the sidebar and the panel open.
-
-Progress (each exercise's code, opened hints, chapters read and the Playground) is kept in `~/Library/Application Support/LearnShell/`, in `progress-en.json` for English and `progresso.json` for Portuguese. **Learn Shell › Reset Progress…** erases the current language's progress after a confirmation.
-
-### Tests
+The checks on parity and leftovers are shared with Rust and Go, and the process limits with every programming course. The rest is Shell's own and takes a few seconds on its own:
 
 ```bash
-swift test
+swift test --filter ShellCoreTests
 ```
 
-The 36 tests (some repeated for each exercise or language) check, in both languages, that:
+## How it's built
 
-- each exercise's solution passes every test, and the starter code doesn't (in **Fix it** exercises a starter may not even parse, and then the first error has an explanation in the glossary; in **Refactor** the starter is rejected for its forbidden word, and passes the tests when that check is off);
-- 152 plausible wrong answers per language, in 58 exercises, fail at least one test or are rejected;
-- the right answer to each **Predict** is what bash prints for that script;
-- each chapter example does what its tag says: it ends with status 0 and nothing on standard error, fails, or prints the error the text quotes;
-- the last stage of every pipeline prints the same as the whole block, including stages written over several lines;
-- forbidden words are found outside comments and quoted strings only, data files exist and every section heading is second-level;
-- a script that never ends is stopped, and its output is cut at a limit;
-- English and Portuguese have the same chapters, sections, examples (with the same tags and stages), exercises, tests and hints; English exercises use English file names, and neither language has words left over from the other;
-- the language on first launch comes from the macOS preferences, and the error glossary has the same entries in both languages.
+Shell shares its screens with Rust and Go: the chapter reader, the exercise editor and test panel, the Playground and the course model live in [`CodeUI`](https://github.com/spider8/learn-things/tree/main/Sources/CodeUI), and the process runner, which runs each script in its own process group with a time and output limit, in [`CodeCore`](https://github.com/spider8/learn-things/tree/main/Sources/CodeCore). What is bash's own lives in [`ShellCore`](https://github.com/spider8/learn-things/tree/main/Sources/ShellCore): the toolchain and its environment, the runner for examples, tests and stages, the pipeline splitter, the parser for bash and ShellCheck messages, the error glossary and the highlighter. [`ShellUI`](https://github.com/spider8/learn-things/tree/main/Sources/ShellUI) holds the course's texts and its Playground. The content is in [`Resources/shell`](https://github.com/spider8/learn-things/tree/main/Resources/shell), one folder per language with the same ids, and the wrong answers in [`Tests/ShellCoreTests/WrongAnswers`](https://github.com/spider8/learn-things/tree/main/Tests/ShellCoreTests/WrongAnswers).
 
-## Shortcuts
+## Get it
 
-| Shortcut | Action |
-| --- | --- |
-| ⌘↩ | Test the exercise (or answer, in a **Predict**), or run the Playground |
-| ⌘[ and ⌘] | Previous and next exercise |
-| ⌥⌘0 | Show or hide the panel |
-| ⌘+, ⌘− and ⌘0 | Make text bigger, smaller and back to normal |
+Learn Shell is one of the nine courses of [Learn Things](https://github.com/spider8/learn-things), a native macOS app. The courses share one window, and with it the study history, search across every course, bookmarks and notes, and a daily review of the exercises and questions in SQL, Parsers, Rust, Go and Shell. The course and its code live in that repository.
 
-## Layout
+Requirements: macOS 26 or later on Apple silicon, and Swift 6.2 (Xcode 26 or the matching command line tools).
 
-```
-Sources/ShellCore/     the core, with no UI: runs bash, reads its errors and grades the tests
-  Shell.swift            the bash version, ShellCheck and the environment scripts run with
-  Process.swift          runs a process in its own group, with a time and output limit
-  ShellRunner.swift      exercise tests, the Playground, the examples and the stages
-  Pipeline.swift         splits a block's last pipeline into stages
-  Diagnostic.swift       bash and ShellCheck messages, with their lines
-  ErrorGlossary.swift    explanations of the most common messages, in English and Portuguese
-  Example.swift          the chapters' code blocks and their tags
-  Course.swift           chapters and exercises read from Resources/<language>/
-  AppLanguage.swift      the two languages and which one to open in
-  Highlighter.swift      shell syntax highlighting
-Sources/LearnShell/    the SwiftUI app
-Resources/en/, pt/     the course in each language, with the same ids:
-  chapters/              the chapters and guides in Markdown and the index
-  exercises/             each exercise: statement, starter script, solution and tests
-  data/                  the sample files the examples and the Playground run with
-Tests/ShellCoreTests/  core tests and wrong answers for each exercise (WrongAnswers/en and pt)
-Icon/                  the layered icon (Icon Composer) and the script that compiles it
+```bash
+git clone https://github.com/spider8/learn-things.git
 ```
 
-### Chapter code blocks
+```bash
+cd learn-things && ./build.sh run -route shell
+```
 
-A block's opening line says what the app does with it. The tags are the same in both languages:
+`-route shell` opens the app on this course. After that it reopens where you left off.
 
-| Tag | What happens |
-| --- | --- |
-| ` ```bash ` | Runs with **Run**, and must end with status 0 and nothing on standard error |
-| ` ```bash,falha ` | Must end with a status other than 0 |
-| ` ```bash,erro:<text> ` | Must print the text on standard error, and still end with status 0 |
-| ` ```bash,falha,erro:<text> ` | Both: a status other than 0 and the text on standard error |
-| ` ```bash,ignore `, ` ```console ` and ` ```text ` | Only for reading |
+## The other courses
 
-Lines that start with `#| ` run but aren't shown. Examples run as `example.sh` in English and `exemplo.sh` in Portuguese, in a folder with that language's sample files.
+| Course | What you build or practice |
+|---|---|
+| [Build Your TCP](https://github.com/spider8/build-your-tcp) | a TCP/IP stack and an HTTP/1.1 server on top of it, piece by piece, in TypeScript |
+| [Learn SQL](https://github.com/spider8/learn-sql) | SQL from the relational model to indexes, plans and concurrency, on a real PostgreSQL |
+| [Learn Parsers](https://github.com/spider8/parsers) | grammars and the main parsing techniques, from recursive descent to Earley, with 25 parsers to write in TypeScript |
+| [Learn Rust](https://github.com/spider8/learn-rust) | Rust with the compiler at your side, from ownership to async and unsafe |
+| [Learn Go](https://github.com/spider8/learn-go) | Go from the first program to goroutines, mutexes and generics, graded by `go test` |
+| **Learn Shell** (this one) | shell scripts on the Mac's bash, from `printf` to `trap`, and guides to grep, sed and awk |
+| [Build Your Database](https://github.com/spider8/build-your-database) | a relational database, from varints to B-trees and indexes, in TypeScript, in SQLite's file format |
+| [Build Your Editor](https://github.com/spider8/build-your-editor) | a Vim-like text editor, from the text buffer to operators, motions and text objects, in TypeScript, checked against Vim |
+| [Build Your Browser](https://github.com/spider8/build-your-browser) | a browser engine, from the HTML tokenizer to the cascade, line breaking, painting and links, in TypeScript, checked against WebKit |
 
-## Inspiration
+## The standalone app
 
-The content is original, written in English and in Portuguese, with the macOS man pages, the [Bash Reference Manual](https://www.gnu.org/software/bash/manual/), Greg's Wiki ([BashGuide](https://mywiki.wooledge.org/BashGuide) and [BashPitfalls](https://mywiki.wooledge.org/BashPitfalls)) and the [ShellCheck wiki](https://www.shellcheck.net/wiki/) as references. Every example and exercise is checked against the bash 3.2 and the BSD tools that come with macOS.
+This course used to be an app of its own. Its last version is kept at the [`standalone-final`](https://github.com/spider8/learn-shell/tree/standalone-final) tag of this repository.
 
 ## License
 

@@ -1,8 +1,0 @@
-[
-  {
-    "name": "Avisa na saída de erro e termina com 2",
-    "stdout": "Verificando a configuração...\n",
-    "stderr": "erro: configuração não encontrada",
-    "status": 2
-  }
-]

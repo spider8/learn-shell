@@ -1,3 +1,0 @@
-#!/bin/bash
-# Imprime quantas linhas de access.log são do IP do argumento.
-ip=$1
